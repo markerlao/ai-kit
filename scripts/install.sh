@@ -99,6 +99,10 @@ link_config() {
 link_config CLAUDE.md
 link_config settings.json
 
+# Protect this public repo: run the secret-scan hooks on commits to the kit itself.
+git -C "$KIT_DIR" config core.hooksPath templates/project/.githooks
+echo "[ok] kit repo uses its own git hooks"
+
 # 3b. Shell shortcut: `newproj <name|path> [--latex] [--python]`
 # A bare name goes to ~/Documents/<name>.
 echo "== Shell shortcut"

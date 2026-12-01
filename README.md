@@ -16,7 +16,7 @@ ai-kit/
 │   ├── executor.md          Haiku: runs one step from a plan
 │   └── writer.md            Sonnet: prose in the owner's voice
 ├── skills/
-│   ├── new-project/SKILL.md "start a new project" via Claude
+│   ├── newproj/SKILL.md     /newproj slash command
 │   └── latex-doc/
 │       ├── SKILL.md         LaTeX document workflow
 │       ├── template.tex     article template (tectonic)
@@ -50,7 +50,7 @@ ai-kit/
 
 ## Everyday use
 
-- New project from the terminal: `newproj my-essay --latex` (bare names go to `~/Documents/`). Or ask Claude: "start a new LaTeX project called my-essay".
+- New project from the terminal: `newproj my-essay --latex` (bare names go to `~/Documents/`). Or in Claude: `/newproj my-essay --latex`.
 - Change a preference: tell Claude "add this to my kit: ..." and it edits, commits and pushes.
 - Weekly maintenance: a scheduled task in the Claude desktop app (see `docs/maintenance.md`).
 
