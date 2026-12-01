@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Blocks env files and obvious secrets in staged changes.
+# Bypass only for a confirmed false positive: git commit --no-verify
+set -euo pipefail
+
+fail=0
+
+# Scans only the lines this commit adds. Never prints the matched value.
+check_pattern() {
+  local file="$1" label="$2" regex="$3" added
+  added=$(git diff --cached -U0 --no-color -- "$file" | grep -E '^\+' | grep -Ev '^\+\+\+ ' || true)
+  if grep -Eq -e "$regex" <<<"$added"; then
+    echo "pre-commit: possible $label in $file (value not shown)" >&2
+    fail=1
+  fi
+}
+
+while IFS= read -r -d '' file; do
+  base=$(basename "$file")
+  case "$base" in
+    .env.example) ;;
+    .env|.env.*)
+      echo "pre-commit: refusing to commit env file: $file" >&2
+      fail=1
+      ;;
+  esac
+
+  check_pattern "$file" "Anthropic API key" 'sk-ant-[A-Za-z0-9_-]{20,}'
+  check_pattern "$file" "OpenAI-style key" 'sk-[A-Za-z0-9]{32,}'
+  check_pattern "$file" "AWS access key" 'AKIA[0-9A-Z]{16}'
+  check_pattern "$file" "GitHub token" 'ghp_[A-Za-z0-9]{36}'
+  check_pattern "$file" "GitHub fine-grained token" 'github_pat_[A-Za-z0-9_]{50,}'
+  check_pattern "$file" "private key" '-----BEGIN [A-Z ]*PRIVATE KEY-----'
+  check_pattern "$file" "Slack token" 'xox[baprs]-[A-Za-z0-9-]{10,}'
+done < <(git diff --cached --name-only --diff-filter=ACM -z)
+
+if [ "$fail" -ne 0 ]; then
+  echo "pre-commit: commit blocked. Remove the secret or unstage the file (git reset -- <file>)." >&2
+  exit 1
+fi
+exit 0

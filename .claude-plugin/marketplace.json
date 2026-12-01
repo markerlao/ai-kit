@@ -1,0 +1,13 @@
+{
+  "name": "ai-kit",
+  "owner": {
+    "name": "markerlao"
+  },
+  "plugins": [
+    {
+      "name": "ai-kit",
+      "source": "./",
+      "description": "Personal Claude Code base kit: routed subagents, LaTeX skill, project template"
+    }
+  ]
+}

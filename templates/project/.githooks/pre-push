@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Checks the branch name before a push.
+set -euo pipefail
+
+branch=$(git symbolic-ref --short -q HEAD || true)
+
+# Detached HEAD: nothing to check.
+if [ -z "$branch" ]; then
+  exit 0
+fi
+
+case "$branch" in
+  main|master) exit 0 ;;
+esac
+
+if grep -Eq '^(feat|fix|docs|chore|refactor|test|perf|ci|build)/[a-z0-9._-]+$' <<<"$branch"; then
+  exit 0
+fi
+
+cat >&2 <<EOF
+pre-push: branch name '$branch' does not match the convention.
+  Use:     feat/ fix/ docs/ chore/ refactor/ test/ perf/ ci/ build/ followed by a lowercase name
+  Example: feat/csv-import
+  Rename:  git branch -m $branch feat/<name>
+EOF
+exit 1

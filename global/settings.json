@@ -1,0 +1,32 @@
+{
+  "model": "sonnet",
+  "enableWorkflows": true,
+  "enabledPlugins": {
+    "ponytail@ponytail": true,
+    "jmo-workflow@jmo-skills": true,
+    "jmo-neon@jmo-skills": true,
+    "jmo-stripe@jmo-skills": true,
+    "jmo-supabase@jmo-skills": true,
+    "ai-kit@ai-kit": true
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/dietrichgebert/ponytail.git"
+      }
+    },
+    "jmo-skills": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/23jmo/jmo-skills.git"
+      }
+    },
+    "ai-kit": {
+      "source": {
+        "source": "github",
+        "repo": "markerlao/ai-kit"
+      }
+    }
+  }
+}
