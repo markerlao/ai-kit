@@ -49,3 +49,8 @@ For multi-step work: use the `planner` agent (Opus) to plan, `executor` (Haiku) 
 - Read only what's needed.
 - Prefer `explorer` for broad searches.
 - Keep project facts in the project's CLAUDE.md so they are not re-explained.
+
+# The ai-kit
+My preferences live in ~/ai-kit (GitHub: markerlao/ai-kit); ~/.claude/CLAUDE.md and settings.json are symlinks into it.
+- When I say "add this to my kit" or "remember this everywhere": edit the right file in ~/ai-kit (rules -> global/CLAUDE.md, skills -> skills/, agents -> agents/), commit with a Conventional Commit message and push to main.
+- Never add Claude as a co-author: no `Co-Authored-By: Claude` trailers or "Generated with Claude" lines in commits or PRs, in any repo.

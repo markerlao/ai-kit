@@ -99,6 +99,25 @@ link_config() {
 link_config CLAUDE.md
 link_config settings.json
 
+# 3b. Shell shortcut: `newproj <name|path> [--latex] [--python]`
+# A bare name goes to ~/Documents/<name>.
+echo "== Shell shortcut"
+ZSHRC="$HOME/.zshrc"
+if grep -q '# ai-kit newproj' "$ZSHRC" 2>/dev/null; then
+  echo "[skip] newproj already in $ZSHRC"
+else
+  cat >>"$ZSHRC" <<ZSH
+
+# ai-kit newproj
+newproj() {
+  local d="\$1"; shift || true
+  [[ "\$d" == */* ]] || d="\$HOME/Documents/\$d"
+  "$KIT_DIR/scripts/new-project.sh" "\$d" "\$@" && cd "\$d"
+}
+ZSH
+  echo "[install] added newproj to $ZSHRC (open a new terminal to use it)"
+fi
+
 # 4. Next steps
 echo "== Next steps"
 if command -v gh >/dev/null 2>&1 && ! gh auth status >/dev/null 2>&1; then
