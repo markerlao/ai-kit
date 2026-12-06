@@ -38,6 +38,7 @@ For multi-step work: use the `planner` agent (Opus) to plan, `executor` (Haiku) 
 - Conventional Commits (`feat:`, `fix:`, `docs:` and so on). The commit-msg hook enforces it.
 - Branches: `feat/`, `fix/`, `docs/`, `chore/`, `refactor/`, `test/`.
 - Never commit or push unless asked.
+- For UI, design or diagram changes, show a preview (screenshot or mockup) and get my OK before pushing.
 - Never commit `.env` files or keys.
 
 # Documents
