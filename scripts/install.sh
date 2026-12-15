@@ -122,6 +122,17 @@ ZSH
   echo "[install] added newproj to $ZSHRC (open a new terminal to use it)"
 fi
 
+# 3c. Archify diagram skill (no plugin marketplace, so it installs with the skills CLI)
+echo "== Skills"
+if [[ -e "$CLAUDE_DIR/skills/archify" ]]; then
+  echo "[skip] archify already installed"
+elif command -v npx >/dev/null 2>&1; then
+  echo "[install] archify"
+  npx -y skills add tt-a1i/archify -g -a claude-code -y || echo "[warn] archify install failed"
+else
+  echo "[skip] archify: npx missing. Install Node.js, then re-run."
+fi
+
 # 4. Next steps
 echo "== Next steps"
 if command -v gh >/dev/null 2>&1 && ! gh auth status >/dev/null 2>&1; then

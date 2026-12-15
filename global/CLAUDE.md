@@ -46,6 +46,13 @@ For multi-step work: use the `planner` agent (Opus) to plan, `executor` (Haiku) 
 - Slides: Canva connector. Google Docs and Slides: Google Workspace connector.
 - References: Zotero MCP.
 
+# Design (documents, slides, diagrams)
+- Diagrams: use the `diagram-design` skill. For system architecture traced from a codebase, use `archify`. No default Mermaid output.
+- Documents and slides: draw every diagram with these skills and place it as SVG or PNG.
+- Colours: white background, navy text, royal blue accent. Set this in the skill's style guide or theme before drawing.
+- No AI slop: no decorative boxes, icons or gradients, no filler cards. Every box and arrow must carry information.
+- Look at the rendered output before showing it to me; fix overlaps and clipped text.
+
 # Token saving
 - Read only what's needed.
 - Prefer `explorer` for broad searches.

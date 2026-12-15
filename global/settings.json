@@ -7,7 +7,8 @@
     "jmo-neon@jmo-skills": true,
     "jmo-stripe@jmo-skills": true,
     "jmo-supabase@jmo-skills": true,
-    "ai-kit@ai-kit": true
+    "ai-kit@ai-kit": true,
+    "diagram-design@diagram-design": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -26,6 +27,12 @@
       "source": {
         "source": "github",
         "repo": "markerlao/ai-kit"
+      }
+    },
+    "diagram-design": {
+      "source": {
+        "source": "github",
+        "repo": "cathrynlavery/diagram-design"
       }
     }
   }

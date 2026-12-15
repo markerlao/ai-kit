@@ -13,12 +13,14 @@ Enabled in `global/settings.json`.
 | `jmo-neon@jmo-skills` | git: 23jmo/jmo-skills | Neon database integration |
 | `jmo-stripe@jmo-skills` | git: 23jmo/jmo-skills | Stripe payments integration |
 | `jmo-supabase@jmo-skills` | git: 23jmo/jmo-skills | Supabase backend integration |
+| `diagram-design@diagram-design` | github: cathrynlavery/diagram-design | HTML and SVG diagrams for documents and slides |
 | `ai-kit@ai-kit` | github: markerlao/ai-kit | This kit: agents, LaTeX skill |
 
 ## Skills
 
 | Skill | Source | Notes |
 |-------|--------|-------|
+| `archify` | github.com/tt-a1i/archify | Architecture diagrams from a codebase. `install.sh` installs it |
 | `latex-doc` | This kit (`skills/latex-doc/`) | Builds LaTeX documents with Tectonic |
 | `humanizer` | claude.ai account | Syncs automatically. Nothing to install |
 | `ui-ux-pro-max` | Upstream: github.com/nextlevelbuilder/ui-ux-pro-max-skill | Not vendored. Install from upstream |
